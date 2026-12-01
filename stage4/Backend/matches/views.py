@@ -18,6 +18,7 @@ from .serializers import VenueRequestSerializer
 from .models import Invitation, Match, Participation, Sport
 from .serializers import InvitationSerializer, MatchDetailSerializer, MatchSerializer, PaymentStatusSerializer
 from users.views import add_points
+from .venue_views import check_venue_slot
 
 # /matches/ : GET browses matches (anyone), POST creates one (logged in only)
 @api_view(['GET', 'POST'])
@@ -45,13 +46,28 @@ def create_match(request):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     data = serializer.validated_data
+    # a venue approved by the admin: its name, price and Google Maps link go into the match
+    venue_fields = {}
+    if request.data.get('venue_id'):
+        venue, error = check_venue_slot(request.data['venue_id'], data['sport'], data['date'], data['time'],
+                                        data['max_players'])
+        if error:
+            return Response({'error': error}, status=status.HTTP_400_BAD_REQUEST)
+        venue_fields = {
+            'location': f'{venue.facility_name}, {venue.location}',
+            'total_cost': venue.total_cost,
+            'maps_link': venue.google_maps_link,
+            'contact_number': venue.contact_number,
+            'description': venue.description or '',
+        }
+    location = venue_fields.get('location', data['location'])
     # an unpaid reservation whose 5 minutes ran out frees its slot
     cancel_expired_bookings()
     # save the match and the creator's spot together, or neither
     with transaction.atomic():
         # Double Booking Prevention: lock the sport so two bookings at the same moment wait in line
         Sport.objects.select_for_update().get(pk=data['sport'].pk)
-        if slot_is_taken(data['location'], data['date'], data['time']):
+        if slot_is_taken(location, data['date'], data['time']):
             return Response({'error': SLOT_TAKEN}, status=status.HTTP_400_BAD_REQUEST)
 
         opponent = data.get('opponent')
@@ -62,7 +78,8 @@ def create_match(request):
         match = serializer.save(
             creator=request.user,
             host_payment_expires_at=host_expiration,
-            status='pending_payment'
+            status='pending_payment',
+            **venue_fields,
         )
         # the creator is the first player in the match
         Participation.objects.create(user=request.user, match=match, payment_amount=match.share_per_player())
