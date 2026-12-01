@@ -91,3 +91,33 @@ class VenueRequestAdminTests(APITestCase):
 
     def test_unknown_request(self):
         self.assertEqual(self.client.post('/venue-requests/999/reject/').status_code, 404)
+
+
+class GoogleMapsLinkTests(APITestCase):
+    def check(self, link):
+        from rest_framework.exceptions import ValidationError
+        from matches.serializers import VenueRequestSerializer
+        try:
+            VenueRequestSerializer().validate_google_maps_link(link)
+            return True
+        except ValidationError:
+            return False
+
+    def test_google_maps_links_are_accepted(self):
+        for link in ['https://maps.app.goo.gl/AbC12xyz',
+                     'https://goo.gl/maps/xyz',
+                     'https://www.google.com/maps/place/Al+Waha/@24.80,46.61,17z',
+                     'https://www.google.com.sa/maps?q=24.80,46.61',
+                     'https://maps.google.com/?q=malqa',
+                     'https://google.com/maps/search/?api=1&query=Al+Malqa',
+                     'https://share.google/abc123',
+                     'https://g.co/kgs/abc123']:
+            self.assertTrue(self.check(link), link)
+
+    def test_other_links_are_rejected(self):
+        for link in ['https://example.com/maps',
+                     'https://www.google.com/search?q=pitch',
+                     'https://maps.apple.com/?q=malqa',
+                     'https://google.com.evil.com/maps',
+                     'https://goo.gl/abc']:
+            self.assertFalse(self.check(link), link)
