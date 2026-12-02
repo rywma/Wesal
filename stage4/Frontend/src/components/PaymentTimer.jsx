@@ -45,7 +45,7 @@ function PaymentTimer({ expiresAt, onExpire }) {
     if (secondsLeft === null) {
         return (
             <p role="alert">
-                Payment deadline unavailable. Please try again.
+                Payment deadline unavailable. Please try again
             </p>
         );
     }
@@ -68,8 +68,8 @@ function PaymentTimer({ expiresAt, onExpire }) {
 
             <p className="timer-warning" role={expired ? 'alert' : undefined}>
                 {expired
-                    ? 'Payment time has ended. Checking reservation status is required.'
-                    : 'Your reservation will be canceled if you do not pay before the deadline.'}
+                    ? 'Payment time has ended. Checking reservation status is required'
+                    : 'Your reservation will be canceled if you do not pay before the deadline'}
             </p>
         </div>
     );

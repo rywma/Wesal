@@ -28,7 +28,7 @@ function AdminDashboard() {
         const maxPlayers = Number(playerCounts[requestId]);
 
         if (!sportId || !Number.isInteger(maxPlayers) || maxPlayers < 2) {
-            setError('Select a sport and enter at least 2 players.');
+            setError('Select a sport and enter at least 2 players');
             return;
         }
 
@@ -101,7 +101,7 @@ function AdminDashboard() {
                 <Navbar />
                 <main className="admin-dashboard">
                     <h1>Admin Dashboard</h1>
-                    <p>Please log in to access the admin dashboard.</p>
+                    <p>Please log in to access the admin dashboard</p>
                 </main>
             </>
         );
@@ -113,7 +113,7 @@ function AdminDashboard() {
 
             <main className="admin-dashboard">
                 <h1>Admin Dashboard</h1>
-                <p>Review and manage venue requests.</p>
+                <p>Review and manage venue requests</p>
 
                 {loading && <p>Loading requests...</p>}
 
@@ -122,7 +122,7 @@ function AdminDashboard() {
                 )}
 
                 {!loading && !error && requests.length === 0 && (
-                    <p>No pending requests.</p>
+                    <p>No pending requests</p>
                 )}
 
                 {!loading && !error && (
@@ -243,7 +243,7 @@ function AdminDashboard() {
                         </h2>
 
                         <p>
-                            This will permanently remove the venue request.
+                            This will permanently remove the venue request
                         </p>
 
                         {error && (

@@ -30,7 +30,7 @@ function InviteForm({ matchId }) {
   return (
     <div className="invite-form">
       <h3>Invite Players</h3>
-      <p>Invite a player by the email they signed up with.</p>
+      <p>Invite a player by the email they signed up with</p>
 
       <form onSubmit={handleSubmit}>
         <input

@@ -34,7 +34,7 @@ function HostPayment() {
       const matchData = await getMatch(id, tokens.access);
 
       if (!matchData.success) {
-        throw new Error(matchData.message || 'Could not load match.');
+        throw new Error(matchData.message || 'Could not load match');
       }
 
       const paymentData = await getMyPayment(id, tokens.access);
@@ -43,7 +43,7 @@ function HostPayment() {
       setHostPaid(paymentData.payment_status === 'paid');
       setError('');
     } catch (err) {
-      setError(err.message || 'Unable to load reservation.');
+      setError(err.message || 'Unable to load reservation');
     } finally {
       setLoading(false);
     }
@@ -66,7 +66,7 @@ function HostPayment() {
       const data = await confirmHostPayment(id, tokens.access);
 
       if (!data.success) {
-        throw new Error(data.message || 'Could not confirm match.');
+        throw new Error(data.message || 'Could not confirm match');
       }
 
       await loadMatch();
@@ -98,7 +98,7 @@ function HostPayment() {
     if (!isLoggedIn) {
       return (
         <>
-          <h1>Log in to continue.</h1>
+          <h1>Log in to continue</h1>
           <Link to="/login">Log In</Link>
         </>
       );
@@ -121,17 +121,17 @@ function HostPayment() {
       );
     }
 
-    if (!match) return <p>Reservation not found.</p>;
+    if (!match) return <p>Reservation not found</p>;
 
     if (String(match.creator?.id) !== String(user?.id)) {
-      return <p>Only the host can access this page.</p>;
+      return <p>Only the host can access this page</p>;
     }
 
     if (match.status === 'cancelled') {
       return (
         <>
           <h1>Reservation cancelled</h1>
-          <p>Your reservation is no longer available.</p>
+          <p>Your reservation is no longer available</p>
           <Link to="/create-match">Create another match</Link>
         </>
       );
@@ -139,20 +139,20 @@ function HostPayment() {
 
     if (match.status === 'open' || match.status === 'full') {
       if (!hostPaid) {
-        return <p role="alert">Host payment is not confirmed.</p>;
+        return <p role="alert">Host payment is not confirmed</p>;
       }
 
       return (
         <>
           <h1>Match confirmed!</h1>
-          <p>Your payment is confirmed and players can join.</p>
+          <p>Your payment is confirmed and players can join</p>
           <Link to={`/matches/${match.id}`}>View Match Details</Link>
         </>
       );
     }
 
     if (match.status !== 'pending_payment') {
-      return <p>Unknown reservation status.</p>;
+      return <p>Unknown reservation status</p>;
     }
 
     if (hostPaid) {
@@ -162,7 +162,7 @@ function HostPayment() {
           <p>
             {confirming
               ? 'Confirming your match...'
-              : 'Payment verified. Waiting for match confirmation.'}
+              : 'Payment verified. Waiting for match confirmation'}
           </p>
 
           {confirmError && <p role="alert">{confirmError}</p>}
@@ -183,7 +183,7 @@ function HostPayment() {
     const deadline = match.host_payment_expires_at;
 
     if (!deadline || !Number.isFinite(Date.parse(deadline))) {
-      return <p role="alert">Payment deadline is unavailable.</p>;
+      return <p role="alert">Payment deadline is unavailable</p>;
     }
 
     const paymentExpired =
@@ -192,11 +192,11 @@ function HostPayment() {
     return (
       <>
         <h1>
-          Confirm your <span>match.</span>
+          Confirm your <span>match</span>
         </h1>
 
         <p className="create-subtitle">
-          Complete payment before your reservation expires.
+          Complete payment before your reservation expires
         </p>
 
         <PaymentTimer

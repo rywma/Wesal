@@ -50,11 +50,11 @@ function VenueRequest() {
 
     const closes = form.end_time === '00:00' ? '24:00' : form.end_time;
     if (closes <= form.time) {
-      setMessage('Closing time must be after opening time.');
+      setMessage('Closing time must be after opening time');
       return;
     }
     if (form.end_date && form.end_date < form.date) {
-      setMessage('The last day must be on or after the first day.');
+      setMessage('The last day must be on or after the first day');
       return;
     }
 
@@ -85,7 +85,7 @@ function VenueRequest() {
       setFieldErrors(error.fieldErrors || {});
       setMessage(
         error.fieldErrors && Object.keys(error.fieldErrors).length > 0
-          ? 'Please fix the highlighted fields.'
+          ? 'Please fix the highlighted fields'
           : error.message
       );
     } finally {
@@ -105,7 +105,7 @@ function VenueRequest() {
         <main className="auth-page venue-page">
           <div className="auth-card">
             <h2>List your venue</h2>
-            <p className="auth-subtitle">Log in first so we know who's sending the request.</p>
+            <p className="auth-subtitle">Log in first so we know who's sending the request</p>
             <Link to="/login" className="auth-submit venue-button-link">Log In</Link>
           </div>
         </main>
@@ -123,7 +123,7 @@ function VenueRequest() {
             <p className="auth-subtitle">
               Thanks! We've received your request for <strong>{submitted.facility_name}</strong>.
               Our team will review it and contact you on {submitted.contact_number}. Once it's
-              approved, it will appear as a game on Find Games.
+              approved, it will appear as a game on Find Games
             </p>
             <Link to="/" className="auth-submit venue-button-link">Back to Home</Link>
           </div>
@@ -139,7 +139,7 @@ function VenueRequest() {
         <div className="auth-card">
           <h2>List your venue</h2>
           <p className="auth-subtitle">
-            Send us an open slot at your court or pitch. We'll review it and get back to you.
+            Send us an open slot at your court or pitch. We'll review it and get back to you
           </p>
 
           <form className="auth-form" onSubmit={handleSubmit}>
@@ -164,7 +164,7 @@ function VenueRequest() {
               <input id="google_maps_link" name="google_maps_link" type="url"
                 value={form.google_maps_link} onChange={handleChange}
                 placeholder="https://maps.app.goo.gl/..." maxLength={500} required />
-              <p className="venue-hint">Open your venue in Google Maps, tap Share, and paste the link here.</p>
+              <p className="venue-hint">Open your venue in Google Maps, tap Share, and paste the link here</p>
               {errorFor('google_maps_link')}
             </div>
 
@@ -234,7 +234,7 @@ function VenueRequest() {
               <input id="total_cost" name="total_cost" type="number" min="1" step="0.01"
                 inputMode="decimal" value={form.total_cost} onChange={handleChange}
                 placeholder="e.g. 300" required />
-              <p className="venue-hint">What you charge for this slot. Players split it equally.</p>
+              <p className="venue-hint">What you charge for this slot. Players split it equally</p>
               {errorFor('total_cost')}
             </div>
 

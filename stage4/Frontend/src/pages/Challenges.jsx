@@ -29,11 +29,11 @@ function Challenges() {
                 if (data.success) {
                     setChallenges(data.results || []);
                 } else {
-                    setError(data.message || 'Could not load challenges.');
+                    setError(data.message || 'Could not load challenges');
                 }
             } catch (err) {
                 console.error('Challenges error:', err);
-                setError('Unable to connect to the server.');
+                setError('Unable to connect to the server');
             } finally {
                 setLoading(false);
             }
@@ -55,7 +55,7 @@ function Challenges() {
             }
         } catch (err) {
             console.error('Join challenge error:', err);
-            setError('Unable to connect to the server.');
+            setError('Unable to connect to the server');
         } finally {
             setJoiningId(null);
         }
@@ -126,15 +126,15 @@ function Challenges() {
             <main className="challenges-page">
                 {!isLoggedIn ? (
                     <div className="login-needed">
-                        <h1>Log in to see challenges.</h1>
-                        <p>Join challenges and earn points when you complete them.</p>
+                        <h1>Log in to see challenges</h1>
+                        <p>Join challenges and earn points when you complete them</p>
                         <Link to="/login">Log In</Link>
                     </div>
                 ) : (
                     <>
                         <h1>Challenges</h1>
                         <p className="challenges-lead">
-                            Complete challenges, earn points and level up your badge.
+                            Complete challenges, earn points and level up your badge
                         </p>
 
                         {error && <p role="alert" className="challenges-error">{error}</p>}
@@ -146,7 +146,7 @@ function Challenges() {
                                 <section>
                                     <h2>This month</h2>
                                     {current.length === 0 ? (
-                                        <p className="challenges-status">No challenges right now. Check back soon.</p>
+                                        <p className="challenges-status">No challenges right now. Check back soon</p>
                                     ) : (
                                         <ul className="challenges-list">{current.map(renderRow)}</ul>
                                     )}

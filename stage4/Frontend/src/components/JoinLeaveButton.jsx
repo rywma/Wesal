@@ -63,7 +63,7 @@ function JoinLeaveButton({ match, isJoined, isCreator, hasPaid, onChange }) {
                 <>
                     <p className="join-note joined">You're in ✓</p>
                     {hasPaid ? (
-                        <p className="join-hint">You've paid. Ask the host if you can't make it.</p>
+                        <p className="join-hint">You've paid. Ask the host if you can't make it</p>
                     ) : (
                         <button
                             type="button"
@@ -131,8 +131,8 @@ function JoinLeaveButton({ match, isJoined, isCreator, hasPaid, onChange }) {
                     <h3>{confirming === 'join' ? 'Join this match?' : 'Leave this match?'}</h3>
                     <p>
                         {confirming === 'join'
-                            ? `Your share is ${match.share_per_player} SAR. You only pay once all ${match.max_players} spots are filled.`
-                            : 'Your spot opens up for someone else. You can join again later if there is space.'}
+                            ? `Your share is ${match.share_per_player} SAR. You only pay once all ${match.max_players} spots are filled`
+                            : 'Your spot opens up for someone else. You can join again later if there is space'}
                     </p>
                     <div className="join-confirm-actions">
                         <button

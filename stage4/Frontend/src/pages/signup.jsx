@@ -33,19 +33,19 @@ export default function Signup() {
           login(loginData.user, loginData.tokens);
           navigate('/');
         } else {
-          setMessage('Account created! Please log in.');
+          setMessage('Account created! Please log in');
         }
       } else {
         const errorMessage = data.message;
         setMessage(
           Array.isArray(errorMessage)
             ? errorMessage.join(' ')
-            : errorMessage || 'Sign up failed.'
+            : errorMessage || 'Sign up failed'
         );
       }
     } catch (error) {
       console.error('Signup error:', error);
-      setMessage('Unable to connect to the server.');
+      setMessage('Unable to connect to the server');
     } finally {
       setLoading(false);
     }
@@ -58,7 +58,7 @@ export default function Signup() {
 
         <h2>Join the game!</h2>
         <p className="auth-subtitle">
-          Create your account and start playing.
+          Create your account and start playing
         </p>
 
         <form className="auth-form" onSubmit={handleSignup}>

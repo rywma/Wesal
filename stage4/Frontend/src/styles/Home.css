@@ -22,6 +22,7 @@
 }
 
 /* Home hero */
+
 .home .hero {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -77,18 +78,17 @@
   color: var(--color-accent-ink);
 }
 
+/* Sports */
 
-/* Sports: the names set big, each lights up in its own colour */
 .home .sports-section {
   padding-block: var(--section-gap-s) 0;
 }
 
-.home .sports-section h2,
-.home .why-section h2 {
+.home .sports-section h2 {
   font-size: var(--text-display-s);
 }
 
-.home .sports-section>p {
+.home .sports-section > p {
   margin-top: var(--space-sm);
   font-size: var(--text-lead);
   color: var(--color-ink-2);
@@ -130,12 +130,6 @@
   animation-play-state: paused;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .home .sports-track {
-    animation: none;
-  }
-}
-
 .home .sports-list li {
   --sport: var(--sport-padel);
 }
@@ -174,51 +168,8 @@
   color: var(--color-accent);
 }
 
-/* Why Wesal: three things it does for a group */
-.home .why-section {
-  padding-block: var(--section-gap-s) var(--space-2xl);
-}
-
-.home .why-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gap-columns);
-  margin-top: var(--space-2xl);
-}
-
-.home .why-item h3 {
-  padding-bottom: var(--space-sm);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
-  font-size: var(--text-2xl);
-}
-
-.home .why-item p {
-  max-width: 45ch;
-  margin-top: var(--space-sm);
-  color: var(--color-ink-2);
-}
-
-/* Tablet and mobile */
-@media (max-width: 60rem) {
-  .home .hero {
-    row-gap: var(--space-2xl);
-    padding-block: calc(var(--space-2xl) + 70px) var(--space-3xl);
-  }
-
-  .home .hero-content {
-    grid-column: 1 / -1;
-  }
-
-  .home .why-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .home .sports-list a {
-    font-size: var(--text-3xl);
-  }
-}
-
 /* This month's challenge (logged in only) */
+
 .home .challenge-section {
   padding-block: var(--section-gap-s) 0;
 }
@@ -227,7 +178,7 @@
   font-size: var(--text-display-s);
 }
 
-.home .challenge-section>p {
+.home .challenge-section > p {
   margin-top: var(--space-sm);
   font-size: var(--text-lead);
   color: var(--color-ink-2);
@@ -249,12 +200,15 @@
 }
 
 /* Shiny text animation */
+
 .home .hero-shiny-title,
 .home .hero-shiny-description {
-  background: linear-gradient(110deg,
-      #b5b5b5 40%,
-      #ffffff 50%,
-      #b5b5b5 60%);
+  background: linear-gradient(
+    110deg,
+    #b5b5b5 40%,
+    #ffffff 50%,
+    #b5b5b5 60%
+  );
   background-size: 200% 100%;
   background-position: 100% 50%;
   -webkit-background-clip: text;
@@ -277,18 +231,10 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-
-  .home .hero-shiny-title,
-  .home .hero-shiny-description {
-    animation: none;
-    background-position: 50% 50%;
-  }
-}
-
 /* Sound Familiar */
+
 .home .familiar-section {
-  padding-block: var(--section-gap-s);
+  padding-block: var(--section-gap-s) 0;
 }
 
 .home .familiar-heading h2 {
@@ -396,7 +342,6 @@
   margin-top: 6px;
 }
 
-
 .home .familiar-ending {
   margin-top: auto;
   padding-top: 16px;
@@ -407,8 +352,198 @@
   line-height: 1.5;
 }
 
+/* How Wesal Works */
+
+.home .how-section {
+  padding-block: var(--section-gap-s) 0;
+}
+
+.home .section-label {
+  display: block;
+  color: #c7ff39;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  margin-bottom: 24px;
+}
+
+.home .how-heading {
+  margin-bottom: 56px;
+}
+
+.home .how-heading h2 {
+  font-size: var(--text-display-s);
+}
+
+.home .how-steps {
+  position: relative;
+  padding-left: 32px;
+}
+
+.home .how-steps::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: #c7ff39;
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.home .how-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 32px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.home .how-step::before {
+  content: '';
+  position: absolute;
+  left: -39px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #c7ff39;
+  transform: translateY(-50%);
+}
+
+.home .how-step:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.home .step-number {
+  color: #c7ff39;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.home .how-step h3 {
+  font-size: clamp(28px, 3vw, 48px);
+  text-transform: uppercase;
+}
+
+.home .how-step p {
+  color: #c7ff39;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.home .how-section.is-visible .how-step {
+  animation: howStepReveal 0.9s ease-out forwards;
+  animation-delay: var(--step-delay);
+}
+
+.home .how-section.is-visible .how-steps::before {
+  animation: timelineGrow 2.1s linear forwards;
+}
+
+@keyframes timelineGrow {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Why Wesal */
+
+.home .why-section {
+  padding-block: var(--section-gap-s) var(--space-2xl);
+}
+
+.home .why-section h2 {
+  font-size: var(--text-display-s);
+}
+
+.home .why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 48px;
+}
+
+.home .why-item {
+  border-top: 1px solid rgba(199, 255, 57, 0.5);
+  padding-top: 24px;
+  opacity: 0;
+}
+
+.home .why-number {
+  display: block;
+  color: #c7ff39;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 40px;
+}
+
+.home .why-item h3 {
+  border-bottom: none;
+  padding-bottom: 0;
+  font-size: clamp(24px, 2.4vw, 34px);
+}
+
+.home .why-item p {
+  max-width: 45ch;
+  margin-top: 20px;
+  color: #c7ff39;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.home .why-section.is-visible .why-item {
+  animation: howStepReveal 0.55s ease-out both;
+}
+
+.home .why-section.is-visible .why-item:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.home .why-section.is-visible .why-item:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Shared reveal animation */
+
+@keyframes howStepReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet and mobile */
 
 @media (max-width: 60rem) {
+  .home .hero {
+    row-gap: var(--space-2xl);
+    padding-block: calc(var(--space-2xl) + 70px) var(--space-3xl);
+  }
+
+  .home .hero-content {
+    grid-column: 1 / -1;
+  }
+
+  .home .sports-list a {
+    font-size: var(--text-3xl);
+  }
+
   .home .familiar-grid {
     grid-template-columns: 1fr;
   }
@@ -419,5 +554,53 @@
 
   .home .familiar-chat {
     min-height: 180px;
+  }
+
+  .home .how-step {
+    grid-template-columns: 55px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .home .how-step p {
+    grid-column: 2;
+  }
+
+  .home .why-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .home .why-number {
+    margin-bottom: 20px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .home .sports-track {
+    animation: none;
+  }
+
+  .home .hero-shiny-title,
+  .home .hero-shiny-description {
+    animation: none;
+    background-position: 50% 50%;
+  }
+
+  .home .how-step,
+  .home .why-item {
+    opacity: 1;
+    transform: none;
+  }
+
+  .home .how-steps::before {
+    transform: scaleY(1);
+  }
+
+  .home .how-section.is-visible .how-step,
+  .home .how-section.is-visible .how-steps::before,
+  .home .why-section.is-visible .why-item {
+    animation: none;
   }
 }

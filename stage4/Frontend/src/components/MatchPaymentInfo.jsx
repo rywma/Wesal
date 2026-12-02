@@ -1,6 +1,6 @@
 function MatchPaymentInfo({ payment }) {
     if (!payment) {
-        return <p>Payment information unavailable.</p>;
+        return <p>Payment information unavailable</p>;
     }
 
     return (
