@@ -42,7 +42,7 @@ function CreateMatch() {
     event.preventDefault();
 
     if (!venue) {
-      setMessage('Please choose a venue.');
+      setMessage('Please choose a venue');
       return;
     }
 
@@ -63,7 +63,7 @@ function CreateMatch() {
 
       if (data.success) {
         if (!data.id) {
-          setMessage('Could not open the payment page.');
+          setMessage('Could not open the payment page');
           return;
         }
 
@@ -74,11 +74,11 @@ function CreateMatch() {
         // The login token is too old. Log out so the page asks them to log in again.
         logout();
       } else {
-        setMessage(data.message || 'Could not create the match.');
+        setMessage(data.message || 'Could not create the match');
       }
     } catch (error) {
       console.error('Create match error:', error);
-      setMessage('Unable to connect to the server.');
+      setMessage('Unable to connect to the server');
     } finally {
       setLoading(false);
     }
@@ -91,8 +91,8 @@ function CreateMatch() {
 
         <main>
           <div className="login-needed">
-            <h1>Log in to host a game.</h1>
-            <p>You need an account so players know who's hosting.</p>
+            <h1>Log in to host a game</h1>
+            <p>You need an account so players know who's hosting</p>
             <Link to="/login" className="create-submit">
               Log In
             </Link>
@@ -110,10 +110,10 @@ function CreateMatch() {
 
       <main>
         <h1>
-          Host a <span>game.</span>
+          Host a <span>game</span>
         </h1>
         <p className="create-subtitle">
-          Pick a sport, a format and a venue. The venue's price is split equally across every spot.
+          Pick a sport, a format and a venue. The venue's price is split equally across every spot
         </p>
 
         <div className="create-layout">
@@ -241,15 +241,15 @@ function CreateMatch() {
               <strong>{share !== null ? `${share} SAR` : '—'}</strong>
               <p>
                 {venue
-                  ? `${venue.price} SAR ÷ ${format.players} players. Fixed for everyone.`
-                  : 'Choose a venue to see each share.'}
+                  ? `${venue.price} SAR ÷ ${format.players} players. Fixed for everyone`
+                  : 'Choose a venue to see each share'}
               </p>
 
               <ul>
-                <li>You're added as the first player.</li>
-                <li>As the host, you'll pay first to confirm the match.</li>
-                <li>Other players pay once all spots are filled.</li>
-                <li>Not full 24 hours before kickoff? It's cancelled automatically.</li>
+                <li>You're added as the first player</li>
+                <li>As the host, you'll pay first to confirm the match</li>
+                <li>Other players pay once all spots are filled</li>
+                <li>Not full 24 hours before kickoff? It's cancelled automatically</li>
               </ul>
             </div>
           </aside>

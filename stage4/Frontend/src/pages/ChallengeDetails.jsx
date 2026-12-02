@@ -25,11 +25,11 @@ function ChallengeDetails() {
             if (data.success) {
                 setChallenge(data);
             } else {
-                setError(data.message || 'Could not load this challenge.');
+                setError(data.message || 'Could not load this challenge');
             }
         } catch (err) {
             console.error('Challenge error:', err);
-            setError('Unable to connect to the server.');
+            setError('Unable to connect to the server');
         } finally {
             setLoading(false);
         }
@@ -56,7 +56,7 @@ function ChallengeDetails() {
             }
         } catch (err) {
             console.error('Challenge action error:', err);
-            setActionError('Unable to connect to the server.');
+            setActionError('Unable to connect to the server');
         } finally {
             setBusy(false);
         }
@@ -103,12 +103,12 @@ function ChallengeDetails() {
                                     </div>
                                     {challenge.completed && (
                                         <p className="challenge-progress-done">
-                                            Done! You earned {challenge.reward_points} points.                                        </p>
+                                            Done! You earned {challenge.reward_points} points                                        </p>
                                     )}
                                 </>
                             ) : (
                                 <p className="challenge-progress-empty">
-                                    {left.ended ? 'This challenge has ended.' : "You haven't joined yet."}
+                                    {left.ended ? 'This challenge has ended' : "You haven't joined yet"}
                                 </p>
                             )}
 
@@ -141,7 +141,7 @@ function ChallengeDetails() {
                         <section className="challenge-leaderboard">
                             <h2>Leaderboard</h2>
                             {challenge.leaderboard.length === 0 ? (
-                                <p className="challenge-progress-empty">No one has joined yet.</p>
+                                <p className="challenge-progress-empty">No one has joined yet</p>
                             ) : (
                                 <ol>
                                     {challenge.leaderboard.map((row) => (
@@ -181,8 +181,8 @@ function ChallengeDetails() {
             <main className="challenges-page">
                 {!isLoggedIn ? (
                     <div className="login-needed">
-                        <h1>Log in to see this challenge.</h1>
-                        <p>Join challenges and earn points when you complete them.</p>
+                        <h1>Log in to see this challenge</h1>
+                        <p>Join challenges and earn points when you complete them</p>
                         <Link to="/login">Log In</Link>
                     </div>
                 ) : (

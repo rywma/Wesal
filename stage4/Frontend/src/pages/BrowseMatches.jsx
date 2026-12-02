@@ -37,11 +37,11 @@ function BrowseMatches() {
                     setMatches(availableMatches);
                     setHasNext(Boolean(data.next));
                 } else {
-                    setError(data.message || 'Failed to load matches.');
+                    setError(data.message || 'Failed to load matches');
                 }
             } catch (err) {
                 console.error('Fetch matches error:', err);
-                setError('Unable to connect to the server.');
+                setError('Unable to connect to the server');
             }
             finally {
                 setLoading(false);
@@ -72,7 +72,7 @@ function BrowseMatches() {
 
         return (
             <div className="matches-empty">
-                <p>No matches available yet.</p>
+                <p>No matches available yet</p>
             </div>
         );
     }
@@ -82,7 +82,7 @@ function BrowseMatches() {
             <Navbar />
             <main className="browse-matches">
                 <h1>Find Your Next Game</h1>
-                <p>Browse matches and find the perfect game for you.</p>
+                <p>Browse matches and find the perfect game for you</p>
 
                 <div className="match-filters">
                     <label className="filter-field">

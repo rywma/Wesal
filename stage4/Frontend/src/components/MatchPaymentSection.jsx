@@ -49,7 +49,7 @@ function MatchPaymentSection({ matchId, isOrganizer = false }) {
       loadPayment();
     } else {
       setLoading(false);
-      setError("Please log in to view payment details.");
+      setError("Please log in to view payment details");
     }
 
     return () => {
@@ -78,7 +78,7 @@ function MatchPaymentSection({ matchId, isOrganizer = false }) {
               </strong>
 
               <p className="side-note">
-                {paymentSummary.paid_count} paid · {paymentSummary.pending_count} not paid yet.
+                {paymentSummary.paid_count} paid · {paymentSummary.pending_count} not paid yet
               </p>
             </div>
           )}

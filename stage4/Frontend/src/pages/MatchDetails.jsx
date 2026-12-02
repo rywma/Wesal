@@ -34,11 +34,11 @@ function MatchDetails() {
 
 
       } else {
-        setMessage(data.message || 'Could not load this match.');
+        setMessage(data.message || 'Could not load this match');
       }
     } catch (error) {
       console.error('Match error:', error);
-      setMessage('Unable to connect to the server.');
+      setMessage('Unable to connect to the server');
     } finally {
       setLoading(false);
     }
@@ -56,7 +56,7 @@ function MatchDetails() {
         setShowCancelConfirm(false);
         setCancelMessage('Match cancelled successfully!');
       } else {
-        setCancelMessage(data.message || 'Failed to cancel match.');
+        setCancelMessage(data.message || 'Failed to cancel match');
       }
     } catch (error) {
       setCancelMessage('Unable to connect to the server.');
@@ -196,7 +196,7 @@ function MatchDetails() {
               <span className="side-label">Each player pays</span>
               <strong className="share">{match.share_per_player} SAR</strong>
               <p className="side-note">
-                {match.total_cost} SAR ÷ {match.max_players} players. Fixed for everyone.
+                {match.total_cost} SAR ÷ {match.max_players} players. Fixed for everyone
               </p>
 
 
@@ -216,7 +216,7 @@ function MatchDetails() {
                   {showCancelConfirm && (
                     <div className="manage-confirm">
                       <h3>Cancel this match?</h3>
-                      <p>Are you sure? This cannot be undone.</p>
+                      <p>Are you sure? This cannot be undone</p>
 
                       <button
                         type="button"

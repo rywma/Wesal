@@ -73,7 +73,7 @@ function ProfileSetup() {
 
       setForm(data);
       setProfile(data);
-      setMessage('Profile saved.');
+      setMessage('Profile saved');
     } catch (error) {
       if (error.fields?.username) {
         setUsernameError(error.fields.username[0]);
@@ -92,7 +92,7 @@ function ProfileSetup() {
       <main>
         <h1>Set up your profile</h1>
         <p className="profile-subtitle">
-          This is how other players see you when you join or host a game.
+          This is how other players see you when you join or host a game
         </p>
 
         {!form ? (
@@ -143,7 +143,7 @@ function ProfileSetup() {
                   />
                 </div>
                 <p id="username-hint" className={usernameError ? 'field-error' : 'field-hint'}>
-                  {usernameError || '3 to 20 letters, numbers or _.'}
+                  {usernameError || '3 to 20 letters, numbers or _'}
                 </p>
               </div>
 
@@ -154,7 +154,7 @@ function ProfileSetup() {
                   rows={3}
                   value={form.bio || ''}
                   onChange={(event) => updateField('bio', event.target.value)}
-                  placeholder="Padel on Fridays, always up for a 5-a-side."
+                  placeholder="Padel on Fridays, always up for a 5-a-side"
                 />
               </div>
 

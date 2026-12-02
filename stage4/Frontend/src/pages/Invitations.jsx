@@ -68,7 +68,7 @@ function Invitations() {
     if (invitations.length === 0) {
       return (
         <div className="invitations-empty">
-          <p>You don't have any invitations yet.</p>
+          <p>You don't have any invitations yet</p>
         </div>
       );
     }
@@ -129,14 +129,14 @@ function Invitations() {
       <main>
         {!isLoggedIn ? (
           <div className="login-needed">
-            <h1>Log in to see your invitations.</h1>
-            <p>Invites from other players show up here.</p>
+            <h1>Log in to see your invitations</h1>
+            <p>Invites from other players show up here</p>
             <Link to="/login">Log In</Link>
           </div>
         ) : (
           <>
             <h1>Invitations</h1>
-            <p>Matches other players invited you to.</p>
+            <p>Matches other players invited you to</p>
 
             {error && <p className="invitations-error" role="alert">{error}</p>}
 

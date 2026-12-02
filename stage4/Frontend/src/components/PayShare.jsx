@@ -56,7 +56,7 @@ function PayShare({
 
       try {
         if (paymentStatus !== 'paid') {
-          setError('Payment failed. Please try again.');
+          setError('Payment failed. Please try again');
           clearCallback();
           return;
         }
@@ -67,9 +67,9 @@ function PayShare({
         clearCallback();
         await onPaidRef.current?.();
 
-        setMessage('Payment verified successfully.');
+        setMessage('Payment verified successfully');
       } catch (err) {
-        setError(err.message || 'Could not verify payment.');
+        setError(err.message || 'Could not verify payment');
         // Keep the payment ID for another verification attempt.
       } finally {
         setVerifying(false);
@@ -84,14 +84,14 @@ function PayShare({
     if (!showForm || paymentExpired || playerExpired) return;
 
     if (!window.Moyasar) {
-      setError('Payment form could not load.');
+      setError('Payment form could not load');
       return;
     }
 
     const key = import.meta.env.VITE_MOYASAR_PUBLISHABLE_KEY;
 
     if (!key) {
-      setError('Payment is not configured.');
+      setError('Payment is not configured');
       return;
     }
 
@@ -125,7 +125,7 @@ function PayShare({
     if (paymentId && paymentStatus === 'paid') {
       return (
         <div>
-          <p>Payment verification was not completed.</p>
+          <p>Payment verification was not completed</p>
           <button
             type="button"
             className="pay-btn"
@@ -145,19 +145,20 @@ function PayShare({
     }
 
     if (match.status === 'cancelled' || match.status === 'completed') {
-      return <p>Payments are closed for this match.</p>;
+      return <p>Payments are closed for this match</p>;
     }
 
     if ((hostPayment && paymentExpired) ||
       (!hostPayment && deadlinePassed)) {
-      return <p role="alert">Payment time has ended.</p>;
+      return <p role="alert">Payment time has ended</p>;
     }
 
     if (!hostPayment && !isFull) {
       return (
         <p>
-          Payment opens when all {match.max_players} spots are filled.
-          Your share is {amount} SAR.
+          Payment opens when all {match.max_players} spots are filled
+          <br />
+          Your share is {amount} SAR
         </p>
       );
     }
@@ -165,8 +166,9 @@ function PayShare({
     if (!hostPayment && !validDeadline) {
       return (
         <p role="alert">
-          Payment deadline is unavailable.
-          Please try again later.
+          Payment deadline is unavailable
+          <br />
+          Please try again later
         </p>
       );
     }

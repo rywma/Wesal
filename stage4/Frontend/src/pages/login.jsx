@@ -32,14 +32,14 @@ await new Promise(resolve => setTimeout(resolve, 3000));
         // go back to the match they wanted to see, or Home
         navigate(location.state?.from || '/');
       } else {
-        setMessage(data.message || 'Login failed.');
+        setMessage(data.message || 'Login failed');
       }
 
 
 
     } catch (error) {
       console.error("Login error:", error);
-      setMessage("Unable to connect to the server.");
+      setMessage("Unable to connect to the server");
     } finally {
       setLoading(false);
     }
@@ -54,7 +54,7 @@ await new Promise(resolve => setTimeout(resolve, 3000));
 
         <h2>Welcome back!</h2>
         <p className="auth-subtitle">
-          Log in to find your next game.
+          Log in to find your next game
         </p>
 
         <form className="auth-form" onSubmit={handleLogin}>

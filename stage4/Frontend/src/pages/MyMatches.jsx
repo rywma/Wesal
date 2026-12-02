@@ -34,11 +34,11 @@ function MyMatches() {
                 const data = await getMyMatches(tokens.access);
 
                 if (!data.success) {
-                    throw new Error(data.message || 'Failed to load matches.');
+                    throw new Error(data.message || 'Failed to load matches');
                 }
 
                 if (!Array.isArray(data.results)) {
-                    throw new Error('Invalid matches data.');
+                    throw new Error('Invalid matches data');
                 }
 
                 if (active) {
@@ -77,14 +77,14 @@ function MyMatches() {
             <main>
                 {!isLoggedIn ? (
                     <div className="login-needed">
-                        <h1>Log in to see your matches.</h1>
-                        <p>The games you host or join show up here.</p>
+                        <h1>Log in to see your matches</h1>
+                        <p>The games you host or join show up here</p>
                         <Link to="/login">Log In</Link>
                     </div>
                 ) : (
                     <>
                         <h1>My Matches</h1>
-                        <p>View the matches you've hosted or joined.</p>
+                        <p>View the matches you've hosted or joined</p>
                     </>
                 )}
 
@@ -98,7 +98,7 @@ function MyMatches() {
                         <section>
                             <h2>Hosted Matches</h2>
                             {hostedMatches.length === 0 ? (
-                                <p>You haven't hosted any matches yet.</p>
+                                <p>You haven't hosted any matches yet</p>
                             ) : (
                                 <ul className="matches-list">
                                     {hostedMatches.map((match) => (
@@ -111,7 +111,7 @@ function MyMatches() {
                         <section>
                             <h2>Joined Matches</h2>
                             {joinedMatches.length === 0 ? (
-                                <p>You haven't joined any matches yet.</p>
+                                <p>You haven't joined any matches yet</p>
                             ) : (
                                 <ul className="matches-list">
                                     {joinedMatches.map((match) => (
