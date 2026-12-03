@@ -8,5 +8,5 @@ urlpatterns = [
     path('profile/me/', views.get_my_profile, name='my_profile'),
     path('profile/update/', views.update_profile, name='update_profile'),
     path('points/', views.add_points, name='add_points'),
-   
+    path('profile/<int:user_id>/', views.get_user_profile, name='user_profile'),
 ]

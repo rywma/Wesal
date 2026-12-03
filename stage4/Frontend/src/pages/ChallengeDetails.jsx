@@ -2,11 +2,35 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
+import AthleteCard from '../components/AthleteCard.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { getChallenge, joinChallenge, leaveChallenge } from '../services/challengesApi.js';
+import { getUserProfile } from '../services/profileApi.js';
 import { challengeDaysLeft, challengeGoal, formatDate } from '../utils/matchHelpers.js';
 import '../styles/Challenges.css';
 import '../styles/Footer.css';
+
+function normalizePlayerProfile(raw, fallbackRow = {}) {
+    const src = raw?.profile || raw?.user || raw || {};
+    const merged = { ...fallbackRow, ...src };
+
+    const sports = Array.isArray(merged.favorite_sports)
+        ? merged.favorite_sports
+        : Array.isArray(merged.sports)
+            ? merged.sports
+            : [];
+
+    return {
+        ...merged,
+        full_name: merged.full_name || merged.name || '',
+        username: merged.username || '',
+        skill_level: merged.skill_level || merged.level || '',
+        favorite_sports: sports,
+        bio: merged.bio || '',
+        avatar_url: merged.avatar_url || merged.avatar || '',
+        points: merged.points ?? merged.total_points ?? 0,
+    };
+}
 
 function ChallengeDetails() {
     const { id } = useParams();
@@ -16,8 +40,9 @@ function ChallengeDetails() {
     const [error, setError] = useState('');
     const [actionError, setActionError] = useState('');
     const [busy, setBusy] = useState(false);
+    const [selectedPlayer, setSelectedPlayer] = useState(null);
+    const [loadingPlayer, setLoadingPlayer] = useState(false);
 
-    // GET /challenges/<id>/ : the challenge, my progress and the leaderboard
     const loadChallenge = useCallback(async () => {
         setError('');
         try {
@@ -43,7 +68,24 @@ function ChallengeDetails() {
         loadChallenge();
     }, [isLoggedIn, tokens?.access, loadChallenge]);
 
-    // Join or Leave, then load the challenge again so the leaderboard and count are up to date
+    async function handleSelectPlayer(row) {
+        const initial = normalizePlayerProfile(row);
+        setSelectedPlayer(initial);
+
+        const userId = row.user_id ?? row.id;
+        if (!userId || !tokens?.access) return;
+
+        setLoadingPlayer(true);
+        try {
+            const fullData = await getUserProfile(userId, tokens.access);
+            setSelectedPlayer(normalizePlayerProfile(fullData, row));
+        } catch {
+            // إذا الباك ما يدعم جلب بروفايل لاعب آخر نكتفي بالبيانات المتوفرة
+        } finally {
+            setLoadingPlayer(false);
+        }
+    }
+
     async function handleAction(action) {
         setBusy(true);
         setActionError('');
@@ -103,7 +145,8 @@ function ChallengeDetails() {
                                     </div>
                                     {challenge.completed && (
                                         <p className="challenge-progress-done">
-                                            Done! You earned {challenge.reward_points} points                                        </p>
+                                            Done! You earned {challenge.reward_points} points
+                                        </p>
                                     )}
                                 </>
                             ) : (
@@ -125,7 +168,6 @@ function ChallengeDetails() {
                                 </button>
                             )}
 
-                            {/* the backend won't let you leave a challenge you already completed */}
                             {challenge.joined && !challenge.completed && !left.ended && (
                                 <button
                                     type="button"
@@ -145,7 +187,11 @@ function ChallengeDetails() {
                             ) : (
                                 <ol>
                                     {challenge.leaderboard.map((row) => (
-                                        <li key={row.user_id} className={row.is_me ? 'is-me' : ''}>
+                                        <li
+                                            key={row.user_id}
+                                            className={row.is_me ? 'is-me' : ''}
+                                            onClick={() => handleSelectPlayer(row)}
+                                        >
                                             <span className="leaderboard-rank">{row.rank}</span>
                                             <span className="leaderboard-name">
                                                 {row.name || 'Player'}
@@ -171,6 +217,32 @@ function ChallengeDetails() {
                         </dl>
                     </aside>
                 </div>
+
+                {selectedPlayer && (
+                    <div
+                        className="athlete-modal-backdrop"
+                        onClick={() => setSelectedPlayer(null)}
+                    >
+                        <div
+                            className="athlete-modal-card"
+                            onClick={(e) => e.stopPropagation()}
+                        >
+                            <button
+                                type="button"
+                                className="athlete-modal-close"
+                                onClick={() => setSelectedPlayer(null)}
+                                aria-label="Close"
+                            >
+                                ×
+                            </button>
+                            {loadingPlayer ? (
+                                <p className="challenges-status">Loading profile…</p>
+                            ) : (
+                                <AthleteCard profile={selectedPlayer} />
+                            )}
+                        </div>
+                    </div>
+                )}
             </>
         );
     }

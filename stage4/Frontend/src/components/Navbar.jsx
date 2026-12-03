@@ -1,9 +1,11 @@
 import '../styles/Navbar.css';
-import { useEffect, useState } from 'react';
+import '../styles/tour.css';
+import { useEffect, useState, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { DEFAULT_AVATAR, getMyProfile } from '../services/profileApi.js';
+import { useWesalTour } from "../utils/useWesalTour";
 
 function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -13,13 +15,22 @@ function Navbar() {
 
     const { pathname } = useLocation();
 
+    const handleOpenProfile = useCallback(() => setProfileOpen(true), []);
+    const handleCloseProfile = useCallback(() => setProfileOpen(false), []);
+
+    const { startTour } = useWesalTour({
+        isLoggedIn,
+        onOpenProfileMenu: handleOpenProfile,
+        onCloseProfileMenu: handleCloseProfile,
+    });
+
     const tabs = [
-        { path: '/', label: 'Home' },
-        { path: '/matches', label: 'Find Games' },
-        { path: '/create-match', label: 'Host a Game' },
+        { path: '/', label: 'Home', id: 'nav-home' },
+        { path: '/matches', label: 'Find Games', id: 'nav-find-games' },
+        { path: '/create-match', label: 'Host a Game', id: 'nav-host-game' },
         ...(isLoggedIn ? [
-            { path: '/challenges', label: 'Challenges' },
-            { path: '/invitations', label: 'Invitations' }
+            { path: '/challenges', label: 'Challenges', id: 'nav-challenges' },
+            { path: '/invitations', label: 'Invitations', id: 'nav-invitations' }
         ] : [])
     ];
 
@@ -76,6 +87,7 @@ function Navbar() {
                         return (
                             <Link
                                 key={tab.path}
+                                id={tab.id}
                                 to={tab.path}
                                 className={`navbar-tab ${active ? 'active' : ''}`}
                                 aria-current={active ? 'page' : undefined}
@@ -102,12 +114,29 @@ function Navbar() {
                     })}
                 </div>
 
-
-
                 <div className="navbar-auth">
                     {isLoggedIn ? (
-                        <div className="profile-menu">
+                        <div className="profile-menu" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                             <button
+                                type="button"
+                                onClick={startTour}
+                                title="Start Guided Tour"
+                                style={{
+                                    width: '32px',
+                                    height: '32px',
+                                    borderRadius: '50%',
+                                    border: '1px solid rgba(255,255,255,0.25)',
+                                    background: 'rgba(255,255,255,0.08)',
+                                    color: '#fff',
+                                    cursor: 'pointer',
+                                    fontWeight: 'bold'
+                                }}
+                            >
+                                ?
+                            </button>
+
+                            <button
+                                id="user-profile-btn"
                                 type="button"
                                 className="profile-menu-toggle"
                                 onClick={() => setProfileOpen(!profileOpen)}
