@@ -100,3 +100,9 @@
   background: #a3e635 !important;
   color: #0f0a1f !important;
   border: none !important;
+  border-radius: 10px !important;
+  padding: 6px 14px !important;
+  font-size: 0.85rem !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+}
