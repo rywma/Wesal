@@ -48,3 +48,6 @@ export function updateProfile(profileData, accessToken) {
     body: JSON.stringify(profileData),
   });
 }
+export function getUserProfile(userId, accessToken) {
+  return profileRequest(`/users/profile/${userId}/`, accessToken);
+}

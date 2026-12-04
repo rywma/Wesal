@@ -1,0 +1,102 @@
+.driver-popover.wesal-tour-popover {
+  direction: ltr !important;
+  text-align: left !important;
+  background: linear-gradient(145deg, #1b1136 0%, #120b24 100%) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(163, 230, 53, 0.35) !important;
+  border-radius: 16px !important;
+  padding: 20px !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), 0 0 25px rgba(139, 92, 246, 0.25) !important;
+  max-width: 340px !important;
+  font-family: inherit !important;
+}
+
+.driver-popover.wesal-tour-popover .driver-popover-arrow-side-bottom.driver-popover-arrow {
+  border-bottom-color: #1b1136 !important;
+}
+
+.driver-popover.wesal-tour-popover .driver-popover-arrow-side-top.driver-popover-arrow {
+  border-top-color: #120b24 !important;
+}
+
+.driver-popover.wesal-tour-popover .driver-popover-arrow-side-left.driver-popover-arrow {
+  border-left-color: #1b1136 !important;
+}
+
+.driver-popover.wesal-tour-popover .driver-popover-arrow-side-right.driver-popover-arrow {
+  border-right-color: #1b1136 !important;
+}
+
+.driver-popover.wesal-tour-popover .driver-popover-title {
+  direction: ltr !important;
+  text-align: left !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  color: #a3e635 !important;
+  margin-bottom: 8px !important;
+  padding-right: 24px !important;
+}
+
+.driver-popover.wesal-tour-popover .driver-popover-description {
+  direction: ltr !important;
+  text-align: left !important;
+  font-size: 0.9rem !important;
+  line-height: 1.55 !important;
+  color: #cbd5e1 !important;
+  margin-bottom: 16px !important;
+}
+
+.driver-popover.wesal-tour-popover .driver-popover-close-btn {
+  right: 14px !important;
+  left: auto !important;
+  top: 14px !important;
+  color: #94a3b8 !important;
+  transition: color 0.2s ease !important;
+}
+
+.driver-popover.wesal-tour-popover .driver-popover-close-btn:hover {
+  color: #a3e635 !important;
+}
+
+.driver-popover.wesal-tour-popover .driver-popover-footer {
+  direction: ltr !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-top: 10px !important;
+}
+
+.driver-popover.wesal-tour-popover .driver-popover-progress-text {
+  direction: ltr !important;
+  color: #a78bfa !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+}
+
+.driver-popover.wesal-tour-popover .driver-popover-navigation-btns {
+  display: flex !important;
+  gap: 8px !important;
+}
+
+.driver-popover.wesal-tour-popover .driver-popover-prev-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 10px !important;
+  padding: 6px 14px !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.driver-popover.wesal-tour-popover .driver-popover-prev-btn:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+.driver-popover.wesal-tour-popover .driver-popover-next-btn,
+.driver-popover.wesal-tour-popover .driver-popover-done-btn {
+  background: #a3e635 !important;
+  color: #0f0a1f !important;
+  border: none !important;

@@ -144,3 +144,10 @@ def add_points(user, event_type):
         user.profile.points += earned_points
         user.profile.save(update_fields=['points'])
     return user.profile.points if hasattr(user, 'profile') else 0
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def get_user_profile(request, user_id):
+    profile, _ = Profile.objects.get_or_create(user_id=user_id)
+    serializer = ProfileSerializer(profile)
+    return Response(serializer.data, status=status.HTTP_200_OK)

@@ -458,3 +458,36 @@
     margin-top: 0;
   }
 }
+.challenge-leaderboard li {
+  cursor: pointer;
+}
+
+.athlete-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.athlete-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+}
+
+.athlete-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}

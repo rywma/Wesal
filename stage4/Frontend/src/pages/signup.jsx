@@ -4,7 +4,7 @@ import { useState } from 'react';
 import '../styles/Auth.css';
 import { loginUser, registerUser } from '../services/authApi.js';
 import { useAuth } from '../context/AuthContext.jsx';
-
+import Loading from '../components/Loading';
 export default function Signup() {
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
@@ -50,6 +50,9 @@ export default function Signup() {
       setLoading(false);
     }
   };
+  if (loading) {
+    return <Loading />;
+  }
 
   return (
     <main className="auth-page">
