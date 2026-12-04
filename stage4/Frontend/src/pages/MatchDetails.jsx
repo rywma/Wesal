@@ -103,7 +103,9 @@ function MatchDetails() {
     match.status !== 'completed' &&
     matchStart > new Date();
 
-  const mapQuery = encodeURIComponent(`${match.location}, Riyadh`);
+  // the venue owner's own Google Maps link, or a normal Google Maps search when there is none
+  const mapLink = match.maps_link ||
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${match.location}, Riyadh`)}`;
 
   return (
     <div className="match-details">
@@ -171,12 +173,15 @@ function MatchDetails() {
               <div className="box-header">
                 <h2>Location</h2>
               </div>
-              <iframe
-                className="details-map"
-                title={`Map of ${match.location}`}
-                src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
-                loading="lazy"
-              />
+              <p className="details-location">{match.location}</p>
+              <a
+                className="details-map-link"
+                href={mapLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open in Google Maps
+              </a>
             </div>
           </section>
 

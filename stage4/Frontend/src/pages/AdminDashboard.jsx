@@ -23,9 +23,19 @@ function AdminDashboard() {
     const [processingId, setProcessingId] = useState(null);
     const [requestToReject, setRequestToReject] = useState(null);
 
-    async function handleApprove(requestId) {
-        const sportId = SPORT_IDS[selectedSports[requestId]];
-        const maxPlayers = Number(playerCounts[requestId]);
+    function sportFor(request) {
+        return selectedSports[request.id] ??
+            SPORTS.find((sport) => SPORT_IDS[sport] === request.sport) ?? '';
+    }
+
+    function playersFor(request) {
+        return playerCounts[request.id] ?? request.max_players ?? '';
+    }
+
+    async function handleApprove(request) {
+        const requestId = request.id;
+        const sportId = SPORT_IDS[sportFor(request)];
+        const maxPlayers = Number(playersFor(request));
 
         if (!sportId || !Number.isInteger(maxPlayers) || maxPlayers < 2) {
             setError('Select a sport and enter at least 2 players');
@@ -160,7 +170,7 @@ function AdminDashboard() {
                                     <label>
                                         Sport
                                         <select
-                                            value={selectedSports[request.id] || ''}
+                                            value={sportFor(request)}
                                             onChange={(e) =>
                                                 setSelectedSports({
                                                     ...selectedSports,
@@ -189,7 +199,7 @@ function AdminDashboard() {
                                         <input
                                             type="number"
                                             min="2"
-                                            value={playerCounts[request.id] || ''}
+                                            value={playersFor(request)}
                                             onChange={(e) =>
                                                 setPlayerCounts({
                                                     ...playerCounts,
@@ -204,7 +214,7 @@ function AdminDashboard() {
                                     <div className="admin-buttons">
                                         <button
                                             type="button"
-                                            onClick={() => handleApprove(request.id)}
+                                            onClick={() => handleApprove(request)}
                                             disabled={processingId !== null}
                                         >
                                             {processingId === request.id

@@ -95,7 +95,20 @@
   cursor: pointer;
 }
 
-/* Sport Options */
+/* formats with more players than the approved venue allows */
+.create-match .sport-option input:disabled + span {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* opening days and hours of an approved venue */
+.create-match .create-hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+
+/* sport options */
 .create-match .sport-options {
   margin: 0;
   padding: 0;

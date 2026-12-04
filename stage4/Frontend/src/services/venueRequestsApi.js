@@ -69,7 +69,7 @@ export async function rejectVenueRequest(requestId, token) {
 
 // A venue owner submits a stadium for the admin to review
 // If the backend rejects a field those messages come back as 
-// { field_name: ["message"] }, so they're attached to the error as fieldErrors.
+// { field_name: ["message"] }, so they're attached to the error as fieldErrors
 export async function submitVenueRequest(requestData, token) {
     const response = await fetch(`${API_URL}/matches/api/venue-requests/`, {
         method: 'POST',
@@ -86,6 +86,22 @@ export async function submitVenueRequest(requestData, token) {
         const error = new Error(data.error || data.detail || 'Could not submit your request.');
         error.fieldErrors = data.detail || data.error ? {} : data;
         throw error;
+    }
+
+    return data;
+}
+
+export async function getApprovedVenues(sport) {
+    const response = await fetch(
+        `${API_URL}/venue-requests/approved/?sport=${encodeURIComponent(sport)}`
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            data.detail || data.error || "Failed to load venues."
+        );
     }
 
     return data;
