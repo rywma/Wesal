@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { createMatch, SPORTS, SPORT_IDS } from '../services/matchesApi.js';
 import { FORMATS, VENUES } from '../data/venues.js';
+import { getApprovedVenues } from '../services/venueRequestsApi.js';
 import { formatDate, formatTime, spotsText, toDateString } from '../utils/matchHelpers.js';
 import '../styles/CreateMatch.css';
 import '../styles/Footer.css';
@@ -18,24 +19,81 @@ function CreateMatch() {
   const [venueId, setVenueId] = useState('');
   const [date, setDate] = useState(today);
   const [time, setTime] = useState('20:00');
+  const [approvedVenues, setApprovedVenues] = useState([]);
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
   const { isLoggedIn, tokens, logout } = useAuth();
+
+  useEffect(() => {
+    let current = true;
+
+    getApprovedVenues(sport)
+      .then((venues) => {
+        if (current) setApprovedVenues(venues);
+      })
+      .catch(() => {
+        if (current) setApprovedVenues([]);
+      });
+
+    return () => {
+      current = false;
+    };
+  }, [sport]);
 
   // Everything below is worked out from the choices above.
   const formats = FORMATS[sport];
   const format = formats[formatIndex];
   const sportVenues = VENUES.filter((venue) => venue.sport === sport);
-  const venue = VENUES.find((item) => item.id === Number(venueId));
+  const venue = findVenue(venueId);
   const share = venue
     ? Math.round((venue.price / format.players) * 100) / 100
     : null;
 
-  // A new sport has different formats and venues, so start those again.
+  function findVenue(id) {
+    const [kind, number] = id.split('-');
+
+    if (kind === 'approved') {
+      const item = approvedVenues.find((approved) => approved.id === Number(number));
+      return item ? { ...item, price: Number(item.price), approved: true } : undefined;
+    }
+
+    return VENUES.find((item) => item.id === Number(number));
+  }
+
+  // An approved venue is only open on some days and hours so the date and time stay inside them
+  const minDate = venue?.approved && venue.first_day > today ? venue.first_day : today;
+  const maxDate = venue?.approved ? venue.last_day : undefined;
+  const opensAt = venue?.approved ? venue.opens_at.slice(0, 5) : undefined;
+  const closesAt = venue?.approved && venue.closes_at && venue.closes_at > venue.opens_at
+    ? venue.closes_at.slice(0, 5)
+    : undefined;
+
+  // A new sport has different formats and venues, so start those again
   const handleSportChange = (newSport) => {
     setSport(newSport);
     setFormatIndex(0);
     setVenueId('');
+  };
+
+  // Picking an approved venue moves the date and time and format inside what it allows
+  const handleVenueChange = (newVenueId) => {
+    setVenueId(newVenueId);
+    const picked = findVenue(newVenueId);
+    if (!picked?.approved) return;
+
+    const firstDay = picked.first_day > today ? picked.first_day : today;
+    if (date < firstDay || date > picked.last_day) setDate(firstDay);
+
+    const opens = picked.opens_at.slice(0, 5);
+    const closes = picked.closes_at && picked.closes_at > picked.opens_at
+      ? picked.closes_at.slice(0, 5)
+      : null;
+    if (time < opens || (closes && time >= closes)) setTime(opens);
+
+    if (picked.max_players && format.players > picked.max_players) {
+      const fitting = formats.findIndex((option) => option.players <= picked.max_players);
+      setFormatIndex(fitting === -1 ? 0 : fitting);
+    }
   };
 
   const handleCreate = async (event) => {
@@ -53,6 +111,7 @@ function CreateMatch() {
       location: `${venue.name}, ${venue.area}`,
       max_players: format.players,
       total_cost: venue.price,
+      ...(venue.approved ? { venue_id: venue.id } : {}),
     };
 
     setLoading(true);
@@ -71,7 +130,7 @@ function CreateMatch() {
           replace: true,
         });
       } else if (data.sessionExpired) {
-        // The login token is too old. Log out so the page asks them to log in again.
+        // The login token is too old. Log out so the page asks them to log in again
         logout();
       } else {
         setMessage(data.message || 'Could not create the match');
@@ -149,6 +208,7 @@ function CreateMatch() {
                       value={option.label}
                       checked={formatIndex === index}
                       onChange={() => setFormatIndex(index)}
+                      disabled={Boolean(venue?.max_players && option.players > venue.max_players)}
                     />
                     <span>
                       {option.label} · {option.players} players
@@ -163,18 +223,37 @@ function CreateMatch() {
               <select
                 id="venue"
                 value={venueId}
-                onChange={(event) => setVenueId(event.target.value)}
+                onChange={(event) => handleVenueChange(event.target.value)}
                 required
               >
                 <option value="" disabled>
                   Choose a {sport.toLowerCase()} venue
                 </option>
-                {sportVenues.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.name} · {item.area} · {item.price} SAR
-                  </option>
-                ))}
+                {approvedVenues.length > 0 && (
+                  <optgroup label="Approved venues">
+                    {approvedVenues.map((item) => (
+                      <option key={item.id} value={`approved-${item.id}`}>
+                        {item.name} · {item.area} · {Number(item.price)} SAR
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
+                <optgroup label="Sample venues">
+                  {sportVenues.map((item) => (
+                    <option key={item.id} value={`sample-${item.id}`}>
+                      {item.name} · {item.area} · {item.price} SAR
+                    </option>
+                  ))}
+                </optgroup>
               </select>
+              {venue?.approved && (
+                <p className="create-hint">
+                  Open {formatDate(venue.first_day)} – {formatDate(venue.last_day)}
+                  {' · '}{formatTime(opensAt)}
+                  {closesAt ? ` – ${formatTime(closesAt)}` : ''}
+                  {venue.max_players ? ` · up to ${venue.max_players} players` : ''}
+                </p>
+              )}
             </div>
 
             <div className="create-row">
@@ -183,7 +262,8 @@ function CreateMatch() {
                 <input
                   id="date"
                   type="date"
-                  min={today}
+                  min={minDate}
+                  max={maxDate}
                   value={date}
                   onChange={(event) => setDate(event.target.value)}
                   required
@@ -195,6 +275,8 @@ function CreateMatch() {
                 <input
                   id="time"
                   type="time"
+                  min={opensAt}
+                  max={closesAt}
                   value={time}
                   onChange={(event) => setTime(event.target.value)}
                   required

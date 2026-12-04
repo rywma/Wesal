@@ -251,12 +251,26 @@
 }
 
 /* Map */
-.match-details .details-map {
-  display: block;
-  width: 100%;
-  height: 260px;
-  border: 0;
-  border-radius: 16px;
+.match-details .details-location {
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+
+/* same pill look as the other buttons on this page */
+.match-details .details-map-link {
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 20px;
+  border: 1px solid var(--color-ink);
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.match-details .details-map-link:hover {
+  background: var(--color-brand);
+  color: var(--color-accent-ink);
 }
 
 /* Cost */
