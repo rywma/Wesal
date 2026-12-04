@@ -1,4 +1,6 @@
+import re
 from datetime import date
+from urllib.parse import urlparse
 
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
@@ -144,3 +146,20 @@ class VenueRequestSerializer(serializers.ModelSerializer):
             'max_players': {'required': True, 'allow_null': False},
             'end_time': {'required': True, 'allow_null': False},
         }
+
+    # only Google Maps links, so players get a real location when they tap "Open in Google Maps"
+    def validate_google_maps_link(self, value):
+        link = urlparse(value)
+        host = (link.hostname or '').lower()
+        # short links from the Maps app, and share.google / g.co links from Google Search and the Google app
+        is_short_link = (host in ('maps.app.goo.gl', 'share.google')
+                         or (host == 'goo.gl' and link.path.startswith('/maps'))
+                         or (host == 'g.co' and link.path.startswith('/kgs')))
+        # google.com, google.sa, google.com.sa, google.co.uk ... but not google.com.evil.com
+        google = r'google\.(com|[a-z]{2}|com\.[a-z]{2}|co\.[a-z]{2})'
+        is_maps_site = re.fullmatch(r'maps\.' + google, host) is not None
+        is_google_maps_page = (re.fullmatch(r'(www\.)?' + google, host) is not None
+                               and link.path.startswith('/maps'))
+        if not (is_short_link or is_maps_site or is_google_maps_page):
+            raise serializers.ValidationError('Please paste a Google Maps link.')
+        return value
