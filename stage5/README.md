@@ -49,25 +49,21 @@ These features were listed as out of scope in the charter, and we built them onc
 ## 2. Challenges & Solutions
 
 ## 3. Lessons Learned
-### What Went Well
+## 3. Lessons Learned
 
-- Testing Wesal using multiple accounts helped us validate the match booking and joining experience from different users' perspectives.
-- Mentor feedback helped us identify important scenarios, such as duplicate bookings and payment expiration, that needed more attention.
-- Developing and refining features throughout the project helped us improve functionality and user experience rather than limiting ourselves to our initial implementation.
+Throughout the development of Wesal, we gained practical experience in building, testing, and improving a full-stack application. The following table summarizes our key successes, challenges, their impact on the project, and how these experiences can guide our future projects.
 
-### Key Lessons Learned
+| Type | What Happened | Impact | Lesson Learned | Future Action |
+|---|---|---|---|---|
+| Win | Testing Wesal using multiple user accounts | Helped validate booking and joining flows from different user perspectives | Testing interactions between users is as important as testing individual features | Create structured test scenarios for different user roles |
+| Win | Receiving mentor feedback throughout development | Helped identify important scenarios and improve application reliability | External feedback provides perspectives that developers may overlook | Include regular feedback sessions in future project stages |
+| Win | Refining features throughout development | Improved functionality and user experience beyond the initial implementation | Initial requirements can evolve as the project develops | Continue using an iterative development approach |
+| Win | Testing simultaneous venue bookings | Confirmed that conflicting bookings were prevented during testing | Booking systems must account for concurrent user actions | Include concurrency testing in future projects |
+| Win | Testing payment expiration and match cancellation | Confirmed that cancelled bookings released venue availability in the tested scenario | Testing should cover both successful and unsuccessful user flows | Explore automated end-to-end testing |
+| Issue | Changing from individual badges to a cumulative points system | Required adjustments to the existing implementation | Changes to features can affect multiple parts of the application | Evaluate the impact on frontend and backend before implementing changes |
+| Issue | Backend functionality was not always clearly reflected in the frontend | Some system outcomes were not immediately clear to users | Technical functionality and clear user feedback are equally important | Include visual feedback and system states in feature acceptance criteria |
 
-- We learned that implementing a booking system requires considering what happens when multiple users attempt to book the same venue at the same time.
-- Testing the payment process taught us that completing the main user flow is not enough. We also need to consider expired payments, cancelled matches, and venue availability.
-- We learned that initial design decisions can change during development, as happened when we moved from individual badges to a cumulative points system.
-- We realized that a feature can work correctly on the backend while still being unclear to the user on the frontend. Clear status messages and visual feedback are important parts of the user experience.
-
-### Future Improvements
-
-- Identify edge cases during the planning stage rather than discovering them late in development.
-- Create structured test scenarios for different user roles and edge cases.
-- Explore automated end-to-end testing to improve application reliability as the project grows.
-- Consider the impact of feature changes on both frontend and backend before implementation.
+These experiences helped us develop a better understanding of software development beyond writing code, including system reliability, user experience, testing, and adapting to changing requirements.
 
 ## 4. Team Retrospective
 
