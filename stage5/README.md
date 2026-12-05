@@ -90,7 +90,7 @@ These experiences helped us develop a better understanding of software developme
 
 ## 5. Project Deliverables
 
-- Presentation:
+- Presentation: [WESAL_Final_Presentation.pdf](WESAL_Final_Presentation.pdf)
 - Landing Page: https://wesal-landing-page.my.canva.site/
-- YouTube Demo:https://youtu.be/RkQTWgLehXE
+- YouTube Demo: https://youtu.be/RkQTWgLehXE
 - Deployed Application: https://wesal-frontend.onrender.com
