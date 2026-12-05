@@ -44,7 +44,7 @@ These features were listed as out of scope in the charter, and we built them onc
 - **88%** of planned sprint goals completed (22 of 25).
 - **100%** of bugs found were fixed (18 of 18).
 - **12 of 12** user stories implemented.
-- **Usability test:** [__ users tested, average __ minutes to find and join a match]
+- **Usability feedback:** a tester found the navigation hard to follow, so we added a guided site tour that walks first-time users through the main pages step by step.
 
 ## 2. Challenges & Solutions
 
