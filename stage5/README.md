@@ -92,5 +92,5 @@ These experiences helped us develop a better understanding of software developme
 
 - Presentation:
 - Landing Page: https://wesal-landing-page.my.canva.site/
-- YouTube Demo:
+- YouTube Demo:https://youtu.be/RkQTWgLehXE
 - Deployed Application: https://wesal-frontend.onrender.com
