@@ -48,7 +48,15 @@ These features were listed as out of scope in the charter, and we built them onc
 
 ## 2. Challenges & Solutions
 
-## 3. Lessons Learned
+| Challenge | Solution |
+|---|---|
+| Two players could book the same venue at the same time | The backend checks the venue, date and time before saving a match, so the same slot cannot be booked twice |
+| Players who joined a full match did not always pay | The host pays first, and once the match is full, players have 5 minutes to pay before their spot is released |
+| New database fields were added without migrations, which broke the deployed backend | We added the missing migrations and checked for them before merging |
+| Venue owners pasted any link as the location, so the map showed the wrong place | The backend only accepts Google Maps links, and Match Details opens the owner's link |
+| Venues in Host a Game were hardcoded, so approved venues never appeared | Approved venues are now loaded from the backend, with their open days, hours and max players |
+| A cut-off CSS file broke the frontend build | We fixed the file and now run the build before merging |
+
 ## 3. Lessons Learned
 
 Throughout the development of Wesal, we gained practical experience in building, testing, and improving a full-stack application. The following table summarizes our key successes, challenges, their impact on the project, and how these experiences can guide our future projects.
@@ -67,9 +75,22 @@ These experiences helped us develop a better understanding of software developme
 
 ## 4. Team Retrospective
 
+**What worked well**
+- Clear roles: each member owned their part of the frontend or backend, so work could happen in parallel.
+- Every change went through a pull request, so everyone could see what changed before it was merged.
+- Working in 3 sprints with clear goals kept us on track.
+
+**Challenges and how we solved them**
+- Some backend features were finished before the frontend was ready to use them. We solved this by writing in each pull request what the other side needed to do.
+- Some merges broke the deployed app. We started checking the build and migrations before merging.
+
+**How we can improve**
+- Agree on the API (endpoints and fields) before frontend and backend start a feature.
+- Test the full flow on the deployed app after each merge, not only locally.
+
 ## 5. Project Deliverables
 
 - Presentation:
-- Landing Page:
+- Landing Page: https://wesal-landing-page.my.canva.site/
 - YouTube Demo:
 - Deployed Application: https://wesal-frontend.onrender.com
