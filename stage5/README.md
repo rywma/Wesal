@@ -5,6 +5,7 @@ This document closes the Wesal project. It summarizes the final results, compare
 | Live application | [wesal-frontend.onrender.com](https://wesal-frontend.onrender.com) |
 | Landing page | [wesal-landing-page.my.canva.site](https://wesal-landing-page.my.canva.site/) |
 | Demo video | [YouTube](https://youtu.be/RkQTWgLehXE) |
+| Demo video mp4 | [Wesal_Demo.mp4] https://github.com/user-attachments/assets/064b0b3b-ad35-430f-ae12-08e4485e5f65 |
 | Presentation (PDF) | [WESAL_Final_Presentation.pdf](WESAL_Final_Presentation.pdf) |
 | Source code | [github.com/rywma/Wesal](https://github.com/rywma/Wesal) |
 ## Table of Contents
@@ -131,3 +132,5 @@ Our retrospective looked back on the whole project using three guiding questions
 | Live application | [wesal-frontend.onrender.com](https://wesal-frontend.onrender.com) |
 | Source code | [github.com/rywma/Wesal](https://github.com/rywma/Wesal) |
 | All pull requests | [Merged pull requests](https://github.com/rywma/Wesal/pulls?q=is%3Apr+is%3Amerged) |
+| Demo video mp4 | [Wesal_Demo.mp4] https://github.com/user-attachments/assets/064b0b3b-ad35-430f-ae12-08e4485e5f65 |
+
