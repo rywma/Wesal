@@ -36,28 +36,9 @@
 
 .admin-request-actions {
     display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    gap: var(--space-md);
     margin-top: var(--space-lg);
 }
 
-.admin-request-actions label {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-    font-weight: 600;
-}
-
-.admin-request-actions select,
-.admin-request-actions input {
-    min-width: 180px;
-    padding: 12px;
-    border: 1px solid var(--color-rule);
-    border-radius: 8px;
-    background: var(--color-paper-2);
-    color: var(--color-ink);
-}
 
 .admin-buttons {
     display: flex;

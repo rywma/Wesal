@@ -22,19 +22,14 @@ export async function getPendingVenueRequests(token) {
 }
 
 
-export async function approveVenueRequest(requestId, sportId, maxPlayers, token) {
+export async function approveVenueRequest(requestId, token) {
     const response = await fetch(
         `${API_URL}/venue-requests/${requestId}/approve/`,
         {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json',
                 Authorization: `Bearer ${token}`,
             },
-            body: JSON.stringify({
-                sport_id: sportId,
-                max_players: maxPlayers,
-            }),
         }
     );
 
