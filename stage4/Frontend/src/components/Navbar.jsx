@@ -63,7 +63,9 @@ function Navbar() {
 
     return (
         <nav className="navbar">
-            <Link to="/" className="navbar-logo">Wesal</Link>
+            <Link to="/" className="navbar-logo">
+                <img src="/logo/wesal-logo.png" alt="Wesal" />
+            </Link>
 
             <button
                 className="menu-toggle"

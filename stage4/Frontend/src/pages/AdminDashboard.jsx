@@ -18,40 +18,18 @@ function AdminDashboard() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
-    const [selectedSports, setSelectedSports] = useState({});
-    const [playerCounts, setPlayerCounts] = useState({});
     const [processingId, setProcessingId] = useState(null);
     const [requestToReject, setRequestToReject] = useState(null);
 
-    function sportFor(request) {
-        return selectedSports[request.id] ??
-            SPORTS.find((sport) => SPORT_IDS[sport] === request.sport) ?? '';
-    }
-
-    function playersFor(request) {
-        return playerCounts[request.id] ?? request.max_players ?? '';
-    }
 
     async function handleApprove(request) {
         const requestId = request.id;
-        const sportId = SPORT_IDS[sportFor(request)];
-        const maxPlayers = Number(playersFor(request));
-
-        if (!sportId || !Number.isInteger(maxPlayers) || maxPlayers < 2) {
-            setError('Select a sport and enter at least 2 players');
-            return;
-        }
 
         setProcessingId(requestId);
         setError('');
 
         try {
-            await approveVenueRequest(
-                requestId,
-                sportId,
-                maxPlayers,
-                tokens.access
-            );
+            await approveVenueRequest(requestId, tokens.access);
 
             setRequests((prev) =>
                 prev.filter((request) => request.id !== requestId)
@@ -145,6 +123,8 @@ function AdminDashboard() {
                                 <h2>{request.facility_name}</h2>
 
                                 <p>Location: {request.location}</p>
+                                <p>Sport: {SPORTS.find((sport) => SPORT_IDS[sport] === request.sport) || 'Not specified'}</p>
+                                <p>Max Players: {request.max_players ?? 'Not specified'}</p>
                                 <p>Date: {request.date}</p>
                                 <p>Time: {request.time}</p>
                                 <p>Cost: {request.total_cost} SAR</p>
@@ -167,50 +147,6 @@ function AdminDashboard() {
                                 )}
 
                                 <div className="admin-request-actions">
-                                    <label>
-                                        Sport
-                                        <select
-                                            value={sportFor(request)}
-                                            onChange={(e) =>
-                                                setSelectedSports({
-                                                    ...selectedSports,
-                                                    [request.id]: e.target.value
-                                                })
-                                            }
-                                            disabled={processingId !== null}
-                                        >
-                                            <option value="">
-                                                Select sport
-                                            </option>
-
-                                            {SPORTS.map((sport) => (
-                                                <option
-                                                    key={sport}
-                                                    value={sport}
-                                                >
-                                                    {sport}
-                                                </option>
-                                            ))}
-                                        </select>
-                                    </label>
-
-                                    <label>
-                                        Max Players
-                                        <input
-                                            type="number"
-                                            min="2"
-                                            value={playersFor(request)}
-                                            onChange={(e) =>
-                                                setPlayerCounts({
-                                                    ...playerCounts,
-                                                    [request.id]: e.target.value
-                                                })
-                                            }
-                                            disabled={processingId !== null}
-                                            placeholder="Enter number"
-                                        />
-                                    </label>
-
                                     <div className="admin-buttons">
                                         <button
                                             type="button"

@@ -26,9 +26,15 @@
 }
 
 .navbar .navbar-logo {
-  font: 800 var(--text-2xl)/1 var(--font-display);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-display);
+  display: flex;
+  align-items: center;
+  justify-self: start;
+}
+
+.navbar-logo img {
+  width: 120px;
+  height: 70px;
+  object-fit: contain;
 }
 
 .navbar-menu {
